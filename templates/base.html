@@ -1,0 +1,72 @@
+<!-- templates/base.html -->
+<!doctype html>
+{% load static %}
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+    <meta http-equiv="X-UA-Compatible" content="ie=edge"/>
+    <title>{% block title %}Dashboard - Tabler{% endblock %}</title>
+
+    <!-- CSS files -->
+    <link href="{% static 'dist/css/tabler.min.css' %}" rel="stylesheet"/>
+    <link href="{% static 'dist/css/tabler-flags.min.css' %}" rel="stylesheet"/>
+    <link href="{% static 'dist/css/tabler-payments.min.css' %}" rel="stylesheet"/>
+    <link href="{% static 'dist/css/tabler-vendors.min.css' %}" rel="stylesheet"/>
+    <link href="{% static 'dist/css/demo.min.css' %}" rel="stylesheet"/>
+
+    <style>
+      @import url('https://rsms.me/inter/inter.css');
+      :root {
+      	--tblr-font-sans-serif: 'Inter Var', -apple-system, BlinkMacSystemFont, San Francisco, Segoe UI, Roboto, Helvetica Neue, sans-serif;
+      }
+      body {
+      	font-feature-settings: "cv03", "cv04", "cv11";
+      }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+  </head>
+
+  <body>
+    <script src="{% static 'dist/js/demo-theme.min.js' %}"></script>
+
+    <div class="page">
+      <!-- Navbar -->
+      {% include 'partials/_navbar.html' %}
+
+      <!-- Header with navigation -->
+      {% include 'partials/_header_nav.html' %}
+
+      <!-- Page wrapper -->
+      <div class="page-wrapper">
+        {% block page_header %}{% endblock %}
+
+        <!-- Page body -->
+        <div class="page-body">
+          {% block content %}
+          <!-- El contenido específico de cada página irá aquí -->
+          {% endblock %}
+        </div>
+
+        <!-- Footer -->
+        {% include 'partials/_footer.html' %}
+      </div>
+    </div>
+
+    <!-- Modal -->
+    {% include 'partials/_modal_report.html' %}
+
+    <!-- Libs JS -->
+    <script src="{% static 'dist/libs/apexcharts/dist/apexcharts.min.js' %}" defer></script>
+    <script src="{% static 'dist/libs/jsvectormap/dist/js/jsvectormap.min.js' %}" defer></script>
+    <script src="{% static 'dist/libs/jsvectormap/dist/maps/world.js' %}" defer></script>
+    <script src="{% static 'dist/libs/jsvectormap/dist/maps/world-merc.js' %}" defer></script>
+
+    <!-- Tabler Core -->
+    <script src="{% static 'dist/js/tabler.min.js' %}" defer></script>
+    <script src="{% static 'dist/js/demo.min.js' %}" defer></script>
+
+    {% block extra_js %}{% endblock %}
+  </body>
+</html>
